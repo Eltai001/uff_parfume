@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>uff_parfume — Онлайн-каталог парфюмерии 10 мл</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #011811;
+      --emerald-dark: #02261b;
+      --emerald-main: #043927;
+      --emerald-card: #064732;
+      --gold-primary: #d4af37;
+      --gold-light: #f3e5ab;
+      --gold-soft: #c5a059;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--emerald-main);
+      color: #ffffff;
+    }
+
+    h1, h2, h3, .font-serif-brand {
+      font-family: 'Cormorant Garamond', serif;
+    }
+
+    .gold-gradient-text {
+      background: linear-gradient(135deg, #f3e5ab 0%, #d4af37 50%, #b58d22 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .gold-btn {
+      background: linear-gradient(135deg, #e5c453 0%, #d4af37 55%, #b89124 100%);
+      color: #011811;
+      transition: all 0.25s ease;
+    }
+
+    .gold-btn:hover {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 25px -5px rgba(212, 175, 55, 0.4);
+    }
+
+    .header-elegant {
+      background: linear-gradient(180deg, rgba(1, 24, 17, 0.97) 0%, rgba(2, 34, 24, 0.95) 100%);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    .perfume-card {
+      background: #ffffff;
+      color: #02261b;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .perfume-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 35px -10px rgba(0, 0, 0, 0.35), 0 0 0 1px rgba(212, 175, 55, 0.5);
+    }
+
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #011811;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #c5a059;
+      border-radius: 4px;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-[#d4af37] selection:text-[#011811]">
+
+  <!-- Верхняя акционная лента -->
+  <div class="bg-[#01120d] border-b border-[#d4af37]/30 text-center py-2 px-4 text-xs sm:text-sm tracking-wide">
+    <span class="text-[#f3e5ab] font-medium">✨ ВЫГОДНЫЙ СЕТ:</span>
+    <span class="text-white/95"> 1 флакон (10 мл) — <strong class="text-[#d4af37]">3 000 ₸</strong> • Любые <strong class="text-[#d4af37]">3 аромата за 5 990 ₸</strong></span>
+  </div>
+
+  <!-- Элегантная тёмно-зелёная шапка -->
+  <header class="sticky top-0 z-40 header-elegant border-b border-[#d4af37]/35 shadow-2xl">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+      <!-- Логотип -->
+      <a href="#" class="flex items-center gap-3.5 group">
+        <div class="w-12 h-12 sm:w-14 sm:h-14 rounded-full overflow-hidden border border-[#d4af37]/60 shadow-lg shrink-0 bg-[#14231d] flex items-center justify-center group-hover:border-[#f3e5ab] transition">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" aria-label="UFF PARFUME">
+            <circle cx="100" cy="100" r="100" fill="#15231e"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#d5b874" stroke-width="2.2"/>
+            <g fill="none" stroke="#d5b874" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="92" y="42" width="16" height="12" rx="2"/>
+              <circle cx="100" cy="48" r="2" fill="#d5b874"/>
+              <rect x="86" y="54" width="28" height="9" rx="2"/>
+              <path d="M76 63 H124 Q128 63 128 68 V116 Q128 122 121 122 H79 Q72 122 72 116 V68 Q72 63 76 63 Z"/>
+              <path d="M82 78 L86 112 H114 L118 78"/>
+              <path d="M112 72 C100 72 91 88 91 98 C91 104 95 108 100 108 C105 108 109 104 109 98 C109 93 105 89 100 89"/>
+            </g>
+            <text x="100" y="146" text-anchor="middle" fill="#d5b874" font-family="Montserrat, sans-serif" font-size="16.5" font-weight="500" letter-spacing="3.5">UFF PARFUME</text>
+            <text x="100" y="162" text-anchor="middle" fill="#d5b874" font-family="Montserrat, sans-serif" font-size="8.5" font-weight="400" letter-spacing="2.8">PARFUMERIE</text>
+            <text x="100" y="189" text-anchor="middle" fill="#d5b874" font-family="Montserrat, sans-serif" font-size="9" letter-spacing="1.2">uff_parfume</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif-brand text-2xl sm:text-3xl font-bold tracking-wider gold-gradient-text block leading-none">
+            uff_parfume
+          </span>
+          <span class="text-[10px] sm:text-xs uppercase tracking-[0.26em] text-[#f3e5ab]/75 block mt-1">
+            Парфюмерия • 10 мл
+          </span>
+        </div>
+      </a>
+
+      <!-- Навигация по центру -->
+      <nav class="hidden md:flex items-center gap-8 text-xs uppercase tracking-[0.2em] text-white/80">
+        <a href="#catalog" class="hover:text-[#f3e5ab] transition">Каталог 124</a>
+        <a href="#promo-details" class="hover:text-[#f3e5ab] transition">Акция 3 за 5 990 ₸</a>
+        <a href="#contacts" class="hover:text-[#f3e5ab] transition">Контакты</a>
+      </nav>
+
+      <!-- Правые кнопки -->
+      <div class="flex items-center gap-2.5 sm:gap-3">
+        <a
+          href="https://wa.me/77066607781"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hidden sm:inline-flex items-center gap-2 px-3.5 py-2.5 rounded-full border border-[#d4af37]/40 text-[#f3e5ab] hover:bg-[#d4af37]/10 text-xs font-medium transition"
+        >
+          <span>+77066607781</span>
+        </a>
+
+        <button
+          onclick="toggleCart(true)"
+          class="relative flex items-center gap-2.5 px-4 sm:px-5 py-2.5 rounded-full border border-[#d4af37]/60 bg-[#043927]/80 hover:bg-[#d4af37] hover:text-[#011811] text-white transition duration-200 cursor-pointer group shadow-md"
+        >
+          <svg class="w-5 h-5 text-[#d4af37] group-hover:text-[#011811] transition" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+          </svg>
+          <span class="text-xs sm:text-sm font-semibold">Корзина</span>
+          <span id="header-badge" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-bold rounded-full bg-[#d4af37] text-[#011811] group-hover:bg-[#011811] group-hover:text-[#d4af37] transition">
+            0
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Главный баннер -->
+  <section id="promo-details" class="relative overflow-hidden border-b border-[#d4af37]/25 bg-gradient-to-b from-[#011b13] via-[#032e20] to-[#043927]">
+    <div class="absolute inset-0 opacity-20 pointer-events-none" style="background-image: radial-gradient(circle at 20% 25%, #d4af37 0%, transparent 45%), radial-gradient(circle at 85% 75%, #f3e5ab 0%, transparent 40%);"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 relative z-10">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#01150f]/80 border border-[#d4af37]/40 text-[#f3e5ab] text-xs uppercase tracking-widest mb-5">
+            <span>★</span> 124 аромата в наличии • Удобный формат 10 мл
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight text-white mb-4">
+            Любимые ароматы <br class="hidden sm:inline" />
+            <span class="gold-gradient-text italic">в формате 10 мл</span>
+          </h1>
+          <p class="text-white/85 text-sm sm:text-base max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed">
+            Мужские, женские и унисекс композиции в компактном атомайзере 10 мл. Выбирайте один аромат за <strong class="text-white">3 000 ₸</strong> или собирайте сет из <strong class="text-[#f3e5ab]">3 любых ароматов за 5 990 ₸</strong> с оформлением в WhatsApp.
+          </p>
+          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4">
+            <a href="#catalog" class="gold-btn px-7 py-3.5 rounded-full font-semibold text-sm uppercase tracking-wider shadow-lg">
+              Выбрать ароматы
+            </a>
+            <button onclick="toggleCart(true)" class="px-6 py-3.5 rounded-full border border-white/35 hover:border-[#d4af37] text-white hover:text-[#f3e5ab] text-sm font-medium transition cursor-pointer">
+              Оформить сет (3 за 5 990 ₸)
+            </button>
+          </div>
+        </div>
+
+        <!-- Карточка акции -->
+        <div class="lg:col-span-5">
+          <div class="bg-[#011811]/90 backdrop-blur-md border border-[#d4af37]/50 rounded-2xl p-6 sm:p-8 shadow-2xl relative">
+            <div class="flex items-center justify-between gap-4 mb-5">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-full overflow-hidden border border-[#d4af37]/60 bg-[#14231d] shrink-0">
+                  <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="100" cy="100" r="100" fill="#15231e"/>
+                    <circle cx="100" cy="100" r="88" fill="none" stroke="#d5b874" stroke-width="2.5"/>
+                    <g fill="none" stroke="#d5b874" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+                      <rect x="92" y="42" width="16" height="12" rx="2"/>
+                      <rect x="86" y="54" width="28" height="9" rx="2"/>
+                      <path d="M76 63 H124 Q128 63 128 68 V116 Q128 122 121 122 H79 Q72 122 72 116 V68 Q72 63 76 63 Z"/>
+                      <path d="M82 78 L86 112 H114 L118 78"/>
+                      <path d="M112 72 C100 72 91 88 91 98 C91 104 95 108 100 108 C105 108 109 104 109 98 C109 93 105 89 100 89"/>
+                    </g>
+                    <text x="100" y="148" text-anchor="middle" fill="#d5b874" font-family="Montserrat, sans-serif" font-size="16" font-weight="600" letter-spacing="3">UFF PARFUME</text>
+                  </svg>
+                </div>
+                <div>
+                  <span class="px-2.5 py-0.5 bg-[#d4af37] text-[#011811] text-[11px] font-bold uppercase tracking-wider rounded-full">
+                    Спецпредложение
+                  </span>
+                  <h2 class="text-2xl sm:text-3xl font-bold text-white mt-1">
+                    3 аромата по 10 мл
+                  </h2>
+                </div>
+              </div>
+              <div class="text-right shrink-0">
+                <div class="text-xs text-white/50 line-through">9 000 ₸</div>
+                <div class="text-2xl sm:text-3xl font-bold text-[#d4af37]">5 990 ₸</div>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 mb-5">
+              <div class="rounded-xl bg-white/5 border border-white/10 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-white/60">1 флакон (10 мл)</div>
+                <div class="text-lg font-bold text-white mt-0.5">3 000 ₸</div>
+              </div>
+              <div class="rounded-xl bg-[#d4af37]/10 border border-[#d4af37]/40 p-3">
+                <div class="text-[11px] uppercase tracking-wider text-[#f3e5ab]">Выгода на сете</div>
+                <div class="text-lg font-bold text-[#d4af37] mt-0.5">3 010 ₸</div>
+              </div>
+            </div>
+
+            <div class="space-y-2.5 text-xs sm:text-sm text-white/85 border-t border-white/10 pt-4">
+              <div class="flex items-center gap-2.5">
+                <span class="text-[#d4af37] font-bold">✓</span>
+                <span>Можно миксовать мужские, женские и унисекс ароматы</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-[#d4af37] font-bold">✓</span>
+                <span>При заказе 6, 9, 12 флаконов акция умножается автоматически</span>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <span class="text-[#d4af37] font-bold">✓</span>
+                <span>Быстрый заказ в WhatsApp: <strong class="text-[#f3e5ab]">+77066607781</strong></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Панель фильтров и поиска -->
+  <main id="catalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+      <!-- Категории -->
+      <div class="flex flex-wrap items-center gap-2" id="category-tabs">
+        <button data-filter="ALL" class="filter-btn active px-4 py-2.5 rounded-full text-xs sm:text-sm font-semibold transition cursor-pointer bg-[#d4af37] text-[#011811] shadow-md">
+          Все (124)
+        </button>
+        <button data-filter="M" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-white/10 text-white hover:bg-white/20 border border-white/15">
+          Мужские
+        </button>
+        <button data-filter="W" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-white/10 text-white hover:bg-white/20 border border-white/15">
+          Женские
+        </button>
+        <button data-filter="U" class="filter-btn px-4 py-2.5 rounded-full text-xs sm:text-sm font-medium transition cursor-pointer bg-white/10 text-white hover:bg-white/20 border border-white/15">
+          Унисекс
+        </button>
+      </div>
+
+      <!-- Поиск -->
+      <div class="relative w-full md:w-80">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Поиск по названию или бренду..."
+          class="w-full pl-10 pr-9 py-2.5 rounded-full bg-white text-[#011811] placeholder-[#043927]/50 text-sm focus:outline-none focus:ring-2 focus:ring-[#d4af37] shadow-md"
+        />
+        <svg class="w-4 h-4 text-[#043927]/60 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+        </svg>
+        <button id="clear-search" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-[#043927]/60 hover:text-[#043927] text-xs font-bold cursor-pointer">
+          ✕
+        </button>
+      </div>
+    </div>
+
+    <!-- Инфо-строка -->
+    <div class="flex items-center justify-between text-xs sm:text-sm text-white/75 mb-6">
+      <p>Найдено ароматов: <strong id="visible-count" class="text-[#f3e5ab]">124</strong></p>
+      <p class="hidden sm:block">Объём: <span class="text-white font-medium">10 мл</span> • 1 шт: <span class="text-white font-medium">3 000 ₸</span> • 3 шт: <span class="text-[#d4af37] font-semibold">5 990 ₸</span></p>
+    </div>
+
+    <!-- Сетка товаров -->
+    <div id="products-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+      <!-- Рендерится через JS -->
+    </div>
+
+    <!-- Пустой результат поиска -->
+    <div id="empty-state" class="hidden text-center py-16 bg-white/5 rounded-2xl border border-white/10">
+      <div class="text-4xl mb-3">✨</div>
+      <h3 class="text-2xl font-bold text-white mb-2">Аромат не найден</h3>
+      <p class="text-white/70 text-sm mb-5">Попробуйте изменить запрос или сбросить фильтр категории.</p>
+      <button onclick="resetFilters()" class="gold-btn px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider cursor-pointer">
+        Показать весь каталог
+      </button>
+    </div>
+  </main>
+
+  <!-- Плавающая панель прогресса акции внизу экрана -->
+  <div id="floating-promo-bar" class="fixed bottom-4 left-1/2 -translate-x-1/2 z-30 w-[94%] max-w-2xl bg-[#011811]/95 backdrop-blur-md border border-[#d4af37]/60 rounded-2xl px-4 py-3 shadow-2xl transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+    <div class="flex items-center justify-between gap-3">
+      <div class="flex-1 min-w-0">
+        <div class="flex items-center justify-between text-xs sm:text-sm mb-1.5">
+          <span id="floating-status-text" class="font-medium text-white truncate">Добавьте ещё 2 аромата для сета за 5 990 ₸</span>
+          <span id="floating-total-price" class="font-bold text-[#d4af37] ml-2 shrink-0">3 000 ₸</span>
+        </div>
+        <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden">
+          <div id="floating-progress-fill" class="h-full bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] transition-all duration-300" style="width: 33%"></div>
+        </div>
+      </div>
+      <button onclick="toggleCart(true)" class="gold-btn px-4 py-2 rounded-xl text-xs font-bold uppercase tracking-wider shrink-0 cursor-pointer">
+        Корзина (<span id="floating-count">0</span>)
+      </button>
+    </div>
+  </div>
+
+  <!-- Боковая панель корзины (Drawer) -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/70 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-[#011811] border-l border-[#d4af37]/35 z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <!-- Шапка корзины -->
+    <div class="p-5 border-b border-white/15 flex items-center justify-between bg-[#01120d]">
+      <div>
+        <h2 class="text-2xl font-bold text-white">Ваш заказ</h2>
+        <p class="text-xs text-[#f3e5ab]">1 шт — 3 000 ₸ • Сет 3 шт — 5 990 ₸</p>
+      </div>
+      <button onclick="toggleCart(false)" class="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
+        ✕
+      </button>
+    </div>
+
+    <!-- Прогресс акции внутри корзины -->
+    <div class="p-4 bg-[#032b1e] border-b border-[#d4af37]/25">
+      <div class="flex items-center justify-between text-xs mb-1.5">
+        <span id="cart-promo-hint" class="text-white/90 font-medium">Выберите 3 аромата за 5 990 ₸</span>
+        <span id="cart-sets-badge" class="text-[#d4af37] font-bold">0 сетов</span>
+      </div>
+      <div class="w-full h-2 bg-black/35 rounded-full overflow-hidden">
+        <div id="cart-progress-bar" class="h-full bg-gradient-to-r from-[#d4af37] to-[#f3e5ab] transition-all duration-300" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <!-- Список выбранных ароматов -->
+    <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-3">
+      <!-- Рендерится через JS -->
+    </div>
+
+    <!-- Итог и кнопка WhatsApp -->
+    <div class="p-5 border-t border-white/15 bg-[#01120d] space-y-3.5">
+      <div>
+        <label for="customer-name" class="block text-xs text-white/70 mb-1">Ваше имя (необязательно)</label>
+        <input
+          type="text"
+          id="customer-name"
+          placeholder="Например: Алия или Арман"
+          class="w-full px-3.5 py-2 rounded-xl bg-white/10 border border-white/15 text-white placeholder-white/40 text-sm focus:outline-none focus:border-[#d4af37]"
+        />
+      </div>
+
+      <div class="space-y-1.5 text-sm">
+        <div class="flex justify-between text-white/70">
+          <span>Выбрано флаконов (10 мл):</span>
+          <span id="summary-qty" class="text-white font-medium">0 шт.</span>
+        </div>
+        <div id="summary-discount-row" class="hidden justify-between text-[#f3e5ab] text-xs">
+          <span>Выгода по акции «3 за 5 990 ₸»:</span>
+          <span id="summary-discount">-0 ₸</span>
+        </div>
+        <div class="flex justify-between items-baseline pt-2 border-t border-white/10">
+          <span class="text-base font-semibold text-white">Итого к оплате:</span>
+          <span id="summary-total" class="text-2xl font-bold text-[#d4af37]">0 ₸</span>
+        </div>
+      </div>
+
+      <button
+        id="whatsapp-order-btn"
+        onclick="sendWhatsAppOrder()"
+        class="w-full py-3.5 px-5 rounded-xl bg-[#25D366] hover:bg-[#20bd5a] text-[#011811] font-bold text-sm flex items-center justify-center gap-2.5 shadow-lg transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed"
+        disabled
+      >
+        <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24">
+          <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.1.419-.1.824z"/>
+        </svg>
+        <span>Оформить заказ в WhatsApp</span>
+      </button>
+
+      <!-- Резервный блок с прямой ссылкой и копированием (на случай ограничений браузера) -->
+      <div id="wa-fallback-box" class="hidden rounded-xl bg-[#032b1e] border border-[#d4af37]/50 p-3 text-xs space-y-2">
+        <div class="flex items-center justify-between text-[#f3e5ab] font-semibold">
+          <span>✓ Текст заказа скопирован!</span>
+          <button onclick="copyOrderText()" class="underline hover:text-white cursor-pointer">Скопировать снова</button>
+        </div>
+        <p class="text-white/80 leading-relaxed">
+          Если WhatsApp не открылся автоматически, нажмите на прямую ссылку ниже и вставьте скопированный текст:
+        </p>
+        <a
+          id="wa-direct-link"
+          href="https://wa.me/77066607781"
+          target="_top"
+          rel="noopener noreferrer"
+          class="block w-full text-center py-2 px-3 rounded-lg bg-[#d4af37] text-[#011811] font-bold hover:brightness-105 transition"
+        >
+          Открыть чат WhatsApp (+77066607781) ↗
+        </a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Футер -->
+  <footer id="contacts" class="bg-[#01120d] border-t border-[#d4af37]/30 py-10 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3.5 text-center sm:text-left">
+        <div class="w-12 h-12 rounded-full overflow-hidden border border-[#d4af37]/50 bg-[#14231d] shrink-0">
+          <svg viewBox="0 0 200 200" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="100" fill="#15231e"/>
+            <circle cx="100" cy="100" r="88" fill="none" stroke="#d5b874" stroke-width="2.5"/>
+            <g fill="none" stroke="#d5b874" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="92" y="42" width="16" height="12" rx="2"/>
+              <rect x="86" y="54" width="28" height="9" rx="2"/>
+              <path d="M76 63 H124 Q128 63 128 68 V116 Q128 122 121 122 H79 Q72 122 72 116 V68 Q72 63 76 63 Z"/>
+              <path d="M82 78 L86 112 H114 L118 78"/>
+              <path d="M112 72 C100 72 91 88 91 98 C91 104 95 108 100 108 C105 108 109 104 109 98 C109 93 105 89 100 89"/>
+            </g>
+            <text x="100" y="148" text-anchor="middle" fill="#d5b874" font-family="Montserrat, sans-serif" font-size="16" font-weight="600" letter-spacing="3">UFF PARFUME</text>
+          </svg>
+        </div>
+        <div>
+          <span class="font-serif-brand text-2xl font-bold gold-gradient-text">uff_parfume</span>
+          <p class="text-xs text-white/60 mt-0.5">Онлайн-каталог парфюмерии 10 мл • 1 шт — 3 000 ₸ • 3 шт — 5 990 ₸</p>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:items-end gap-2">
+        <a
+          href="https://wa.me/77066607781"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#25D366]/15 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366] hover:text-[#011811] text-xs font-semibold transition"
+        >
+          <span>WhatsApp: +77066607781</span>
+        </a>
+        <div class="text-xs text-white/50">
+          © 2026 uff_parfume. Все права защищены.
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WHATSAPP_PHONE = "77066607781";
+    const SINGLE_PRICE = 3000;
+    const PROMO_SET_QTY = 3;
+    const PROMO_SET_PRICE = 5990;
+
+    // Полный каталог из 124 ароматов
+    const perfumes = [
+      { id: 1, name: "Antonio Banderas", gender: "M" },
+      { id: 2, name: "Mango Skin", gender: "U" },
+      { id: 3, name: "Megamare", gender: "U" },
+      { id: 4, name: "Creed Aventus", gender: "M" },
+      { id: 5, name: "Dior Sauvage", gender: "M" },
+      { id: 6, name: "Baccarat 540", gender: "U" },
+      { id: 7, name: "Tiziana Terenzi Kirke", gender: "U" },
+      { id: 8, name: "Black Afgano", gender: "U" },
+      { id: 9, name: "Tom Ford Lost Cherry", gender: "U" },
+      { id: 10, name: "Tom Ford Tobacco Vanille", gender: "U" },
+      { id: 11, name: "Versace Man Eau Fraich", gender: "M" },
+      { id: 12, name: "Attar Collection Musk Kashmir", gender: "U" },
+      { id: 13, name: "Lacoste Essential", gender: "M" },
+      { id: 14, name: "Lacoste White", gender: "M" },
+      { id: 15, name: "Paco Rabanne One Million", gender: "M" },
+      { id: 16, name: "Paco Rabanne Invictus", gender: "M" },
+      { id: 17, name: "Lanvin Eclat", gender: "W" },
+      { id: 18, name: "Narcotique", gender: "U" },
+      { id: 19, name: "Firdaus (Zam Zam)", gender: "U" },
+      { id: 20, name: "Chanel Allure Homme Sport", gender: "M" },
+      { id: 21, name: "Molecules 02", gender: "U" },
+      { id: 22, name: "Кровь Шахида", gender: "U" },
+      { id: 23, name: "ANNA SUI LUCKY WISH", gender: "W" },
+      { id: 24, name: "Ganymede", gender: "U" },
+      { id: 25, name: "Ajmal Amber Wood", gender: "U" },
+      { id: 26, name: "Montale Chocolate Greedy", gender: "U" },
+      { id: 27, name: "Louis Vuitton L'Immensite", gender: "M" },
+      { id: 28, name: "Zielinski Rozen Vanilla Blend", gender: "U" },
+      { id: 29, name: "Armani My Way", gender: "W" },
+      { id: 30, name: "LOUIS VUITTON STELLAR TIMES", gender: "U" },
+      { id: 31, name: "Bvlgari Tygar", gender: "M" },
+      { id: 32, name: "D G Imperatrice", gender: "W" },
+      { id: 33, name: "Creed Wild Vetiver (U)", gender: "U" },
+      { id: 34, name: "Armani Stronger With You", gender: "M" },
+      { id: 35, name: "Givenchy Ange Ou Demon", gender: "W" },
+      { id: 36, name: "Armani Acqua Di Gio", gender: "M" },
+      { id: 37, name: "YSL Black Opium", gender: "W" },
+      { id: 38, name: "Oud Maracujá Maison Crivelli", gender: "U" },
+      { id: 39, name: "Carolina Herrera 212 Man", gender: "M" },
+      { id: 40, name: "Bubble Gum", gender: "U" },
+      { id: 41, name: "Montblanc Explorer", gender: "M" },
+      { id: 42, name: "Chanel Bleu De Chanel", gender: "M" },
+      { id: 43, name: "Chanel Tendre", gender: "W" },
+      { id: 44, name: "Chanel Chance", gender: "W" },
+      { id: 45, name: "Attar Collection Crystal Love", gender: "W" },
+      { id: 46, name: "Davidoff Cool Water", gender: "M" },
+      { id: 47, name: "Versace Bright Crystal", gender: "W" },
+      { id: 48, name: "Tom Ford Oud Wood", gender: "U" },
+      { id: 49, name: "Versace Eros", gender: "M" },
+      { id: 50, name: "Victoria Secret Bombshell", gender: "W" },
+      { id: 51, name: "Armani SI", gender: "W" },
+      { id: 52, name: "Carolina Herrera Good Girl", gender: "W" },
+      { id: 53, name: "Jo Malone Sea Salt", gender: "U" },
+      { id: 54, name: "Flora Gorgeous Gardenia Gucci", gender: "W" },
+      { id: 55, name: "Side Effect Initio (U)", gender: "U" },
+      { id: 56, name: "By Kilian Good Girl", gender: "W" },
+      { id: 57, name: "Chanel No5", gender: "W" },
+      { id: 58, name: "Montale Roses Musk", gender: "W" },
+      { id: 59, name: "HFC Devil's Intrigue", gender: "W" },
+      { id: 60, name: "Dior Jadore", gender: "W" },
+      { id: 61, name: "Blue Talisman", gender: "U" },
+      { id: 62, name: "Chanel Coco Mademoiselle", gender: "W" },
+      { id: 63, name: "YSL Libre", gender: "W" },
+      { id: 64, name: "Zielinski Rozen Black Pepper", gender: "U" },
+      { id: 65, name: "Sospiro Accento", gender: "U" },
+      { id: 66, name: "Lacoste Pour Femme", gender: "W" },
+      { id: 67, name: "Attar Collection Hayati", gender: "W" },
+      { id: 68, name: "Pink Molecule 090", gender: "U" },
+      { id: 69, name: "Bvlgari Aqva Marine", gender: "M" },
+      { id: 70, name: "Afternoon Swim Louis Vuitton", gender: "U" },
+      { id: 71, name: "CHRISTIAN DIOR DIOR HOMME INTENSE", gender: "M" },
+      { id: 72, name: "Tom Ford Ombré Leather", gender: "U" },
+      { id: 73, name: "Creed Silver", gender: "U" },
+      { id: 74, name: "Attila", gender: "U" },
+      { id: 75, name: "Arabic Sweetness", gender: "U" },
+      { id: 76, name: "Metis", gender: "U" },
+      { id: 77, name: "Louis Vuitton Imagination", gender: "M" },
+      { id: 78, name: "Roja Dove Elysium", gender: "M" },
+      { id: 79, name: "Amouage Guidance", gender: "W" },
+      { id: 80, name: "Clive Christian Hedonistic", gender: "U" },
+      { id: 81, name: "Louis Vuitton Ombre Nomad", gender: "U" },
+      { id: 82, name: "Xerjoff Naxos", gender: "U" },
+      { id: 83, name: "Prada Paradoxe", gender: "W" },
+      { id: 84, name: "YSL Y", gender: "M" },
+      { id: 85, name: "Parfum De Marly Althair", gender: "M" },
+      { id: 86, name: "Parfum De Marly Layton", gender: "M" },
+      { id: 87, name: "Byredo Bibliotheque", gender: "U" },
+      { id: 88, name: "Cedrus Chloé", gender: "U" },
+      { id: 89, name: "By Kilian Angels Share", gender: "U" },
+      { id: 90, name: "Jean Paul Gaultier Paradise Garden", gender: "M" },
+      { id: 91, name: "Versace Pour Homme", gender: "M" },
+      { id: 92, name: "Byredo Bal D'Afrique", gender: "U" },
+      { id: 93, name: "Miss Dior Blooming Bouquet", gender: "W" },
+      { id: 94, name: "Montale Arabian Tonka", gender: "U" },
+      { id: 95, name: "Parfums De Marly Delina", gender: "W" },
+      { id: 96, name: "Kenzo L'eau Par Pour Homme", gender: "M" },
+      { id: 97, name: "Amouage Interlude", gender: "M" },
+      { id: 98, name: "Creed Aventus Absolu", gender: "M" },
+      { id: 99, name: "Parfums De Marly Greenley", gender: "U" },
+      { id: 100, name: "Hormone Paris Gaba", gender: "U" },
+      { id: 101, name: "Richard White Chocola", gender: "U" },
+      { id: 102, name: "Victoria Secret So Sexy", gender: "W" },
+      { id: 103, name: "Byredo Blanche", gender: "W" },
+      { id: 104, name: "Chopard Vetiver DELUXE (U)", gender: "U" },
+      { id: 105, name: "Tilia Marc-Antoine Barrois", gender: "U" },
+      { id: 106, name: "CLIVE CHRISTIAN BLONDE AMBER", gender: "U" },
+      { id: 107, name: "ESSENTIAL PARFUMS BOIS IMPERIAL", gender: "U" },
+      { id: 108, name: "LANVIN MODERN PRINCESS", gender: "W" },
+      { id: 109, name: "NISHANE HACIVAT", gender: "U" },
+      { id: 110, name: "Davidoff Echo Woman (W)", gender: "W" },
+      { id: 111, name: "Givenchy Irresistible (W)", gender: "W" },
+      { id: 112, name: "Guerlain Aqua Allegoria Florabloom (U)", gender: "U" },
+      { id: 113, name: "Hugo Boss Boss Bottled (M)", gender: "M" },
+      { id: 114, name: "Initio Oud For Greatness (U)", gender: "U" },
+      { id: 115, name: "Jean Paul Gaultier Le Parfum (M)", gender: "M" },
+      { id: 116, name: "Jo Malone London Peony & Blush Suede (W)", gender: "W" },
+      { id: 117, name: "Lanvin Marry Me (W)", gender: "W" },
+      { id: 118, name: "Louis Vuitton Pacific Chill (U)", gender: "U" },
+      { id: 119, name: "Terre d'Hermès Hermès (M)", gender: "M" },
+      { id: 120, name: "THOMAS KOSMALA APRES L AMOUR NO 4 (U)", gender: "U" },
+      { id: 121, name: "By Kilian Black Phantom (U)", gender: "U" },
+      { id: 122, name: "Parfums De Marly Valaya (W)", gender: "W" },
+      { id: 123, name: "Clive Christian Strange Heavens Out Of The Blue (U)", gender: "U" },
+      { id: 124, name: "Chanel Egoist Platinum (M)", gender: "M" }
+    ];
+
+    let cart = {};
+    let currentFilter = "ALL";
+    let searchQuery = "";
+    let lastGeneratedOrderText = "";
+
+    const genderMeta = {
+      M: { label: "Мужской", badgeBg: "bg-[#043927]/10 text-[#043927] border-[#043927]/20" },
+      W: { label: "Женский", badgeBg: "bg-[#d4af37]/15 text-[#8a6a10] border-[#d4af37]/40" },
+      U: { label: "Унисекс", badgeBg: "bg-slate-100 text-slate-700 border-slate-300" }
+    };
+
+    function formatPrice(num) {
+      return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " ₸";
+    }
+
+    function calculatePricing(totalQty) {
+      const setsCount = Math.floor(totalQty / PROMO_SET_QTY);
+      const remainder = totalQty % PROMO_SET_QTY;
+      const total = setsCount * PROMO_SET_PRICE + remainder * SINGLE_PRICE;
+      const fullPriceWithoutPromo = totalQty * SINGLE_PRICE;
+      const discount = fullPriceWithoutPromo - total;
+      return { totalQty, setsCount, remainder, total, discount };
+    }
+
+    function renderCatalog() {
+      const grid = document.getElementById("products-grid");
+      const emptyState = document.getElementById("empty-state");
+      const visibleCount = document.getElementById("visible-count");
+
+      const filtered = perfumes.filter(item => {
+        const matchesCategory = currentFilter === "ALL" || item.gender === currentFilter;
+        const matchesSearch = item.name.toLowerCase().includes(searchQuery.toLowerCase());
+        return matchesCategory && matchesSearch;
+      });
+
+      visibleCount.textContent = filtered.length;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = "";
+        emptyState.classList.remove("hidden");
+        return;
+      }
+
+      emptyState.classList.add("hidden");
+
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const meta = genderMeta[item.gender];
+        const cleanTitle = item.name.replace(/\s*\((M|W|U)\)\s*$/i, "").trim();
+
+        return `
+          <div class="perfume-card rounded-2xl p-5 flex flex-col justify-between border border-white/80 shadow-md relative overflow-hidden">
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-[#043927] via-[#d4af37] to-[#043927]"></div>
+
+            <div>
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full border ${meta.badgeBg}">
+                  ${meta.label}
+                </span>
+                <span class="text-xs font-medium text-[#043927]/60">№ ${item.id} • 10 мл</span>
+              </div>
+
+              <h3 class="text-xl font-bold text-[#011811] leading-snug mb-1.5">
+                ${cleanTitle}
+              </h3>
+              <p class="text-xs text-[#043927]/70 mb-4">
+                Парфюмерная композиция • Спрей 10 мл
+              </p>
+            </div>
+
+            <div class="pt-3 border-t border-[#043927]/10 flex items-center justify-between gap-2">
+              <div>
+                <div class="text-sm font-bold text-[#011811]">3 000 ₸ <span class="text-[11px] font-normal text-[#043927]/60">/ 1 шт</span></div>
+                <div class="text-[11px] font-semibold text-[#9a7818]">в сете 3 шт — 1 997 ₸</div>
+              </div>
+
+              ${qty === 0 ? `
+                <button
+                  onclick="updateQty(${item.id}, 1)"
+                  class="px-4 py-2 rounded-xl bg-[#043927] hover:bg-[#011811] text-white text-xs font-semibold transition flex items-center gap-1.5 cursor-pointer shadow-xs"
+                >
+                  <span>+ В корзину</span>
+                </button>
+              ` : `
+                <div class="flex items-center gap-2 bg-[#043927] text-white rounded-xl px-2 py-1 shadow-xs">
+                  <button onclick="updateQty(${item.id}, -1)" class="w-6 h-6 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold cursor-pointer">−</button>
+                  <span class="text-xs font-bold min-w-[18px] text-center">${qty}</span>
+                  <button onclick="updateQty(${item.id}, 1)" class="w-6 h-6 rounded-lg hover:bg-white/15 flex items-center justify-center font-bold cursor-pointer">+</button>
+                </div>
+              `}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateQty(id, delta) {
+      const nextQty = (cart[id] || 0) + delta;
+      if (nextQty <= 0) {
+        delete cart[id];
+      } else {
+        cart[id] = nextQty;
+      }
+      document.getElementById("wa-fallback-box").classList.add("hidden");
+      renderCatalog();
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const entries = Object.entries(cart);
+      const totalQty = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      const pricing = calculatePricing(totalQty);
+
+      document.getElementById("header-badge").textContent = totalQty;
+      document.getElementById("floating-count").textContent = totalQty;
+
+      const floatingBar = document.getElementById("floating-promo-bar");
+      if (totalQty > 0) {
+        floatingBar.classList.remove("translate-y-28", "opacity-0", "pointer-events-none");
+      } else {
+        floatingBar.classList.add("translate-y-28", "opacity-0", "pointer-events-none");
+      }
+
+      const neededForNextSet = pricing.remainder === 0 ? 0 : (PROMO_SET_QTY - pricing.remainder);
+      const progressPercent = totalQty === 0 ? 0 : (pricing.remainder === 0 ? 100 : Math.round((pricing.remainder / PROMO_SET_QTY) * 100));
+
+      let promoText = "";
+      if (totalQty === 0) {
+        promoText = "Выберите 3 аромата за 5 990 ₸ (или 1 за 3 000 ₸)";
+      } else if (pricing.remainder === 0) {
+        promoText = `🎉 Активировано сетов: ${pricing.setsCount} (выгода ${formatPrice(pricing.discount)})!`;
+      } else {
+        promoText = `Добавьте ещё ${neededForNextSet} аромат${neededForNextSet === 1 ? "" : "а"} для цены 5 990 ₸ за тройку`;
+      }
+
+      document.getElementById("floating-status-text").textContent = promoText;
+      document.getElementById("floating-total-price").textContent = formatPrice(pricing.total);
+      document.getElementById("floating-progress-fill").style.width = `${progressPercent}%`;
+
+      document.getElementById("cart-promo-hint").textContent = promoText;
+      document.getElementById("cart-sets-badge").textContent = `${pricing.setsCount} ${pricing.setsCount === 1 ? "сет" : (pricing.setsCount >= 2 && pricing.setsCount <= 4 ? "сета" : "сетов")}`;
+      document.getElementById("cart-progress-bar").style.width = `${progressPercent}%`;
+
+      const container = document.getElementById("cart-items-container");
+      const orderBtn = document.getElementById("whatsapp-order-btn");
+
+      if (entries.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 text-white/60">
+            <div class="w-16 h-16 rounded-full bg-white/5 border border-[#d4af37]/30 flex items-center justify-center text-2xl mb-4">🛍️</div>
+            <p class="text-base font-medium text-white mb-1">Ваша корзина пуста</p>
+            <p class="text-xs max-w-xs">Добавьте 1 аромат (3 000 ₸) или соберите сет из 3 ароматов по 10 мл за 5 990 ₸.</p>
+          </div>
+        `;
+        orderBtn.disabled = true;
+      } else {
+        orderBtn.disabled = false;
+        container.innerHTML = entries.map(([idStr, qty]) => {
+          const item = perfumes.find(p => p.id === Number(idStr));
+          const cleanTitle = item.name.replace(/\s*\((M|W|U)\)\s*$/i, "").trim();
+          const meta = genderMeta[item.gender];
+
+          return `
+            <div class="bg-white/5 border border-white/10 rounded-xl p-3.5 flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <div class="text-[11px] text-[#f3e5ab] mb-0.5">${meta.label} • 10 мл</div>
+                <div class="text-sm font-semibold text-white truncate">${cleanTitle}</div>
+              </div>
+
+              <div class="flex items-center gap-2 shrink-0">
+                <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">−</button>
+                <span class="text-sm font-bold text-white min-w-[20px] text-center">${qty}</span>
+                <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white/10 hover:bg-white/20 text-white font-bold cursor-pointer">+</button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      document.getElementById("summary-qty").textContent = `${totalQty} шт.`;
+      document.getElementById("summary-total").textContent = formatPrice(pricing.total);
+
+      const discountRow = document.getElementById("summary-discount-row");
+      if (pricing.discount > 0) {
+        discountRow.classList.remove("hidden");
+        discountRow.classList.add("flex");
+        document.getElementById("summary-discount").textContent = `−${formatPrice(pricing.discount)}`;
+      } else {
+        discountRow.classList.add("hidden");
+        discountRow.classList.remove("flex");
+      }
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById("cart-overlay");
+      const drawer = document.getElementById("cart-drawer");
+      if (open) {
+        overlay.classList.remove("hidden");
+        requestAnimationFrame(() => {
+          drawer.classList.remove("translate-x-full");
+        });
+      } else {
+        drawer.classList.add("translate-x-full");
+        setTimeout(() => {
+          overlay.classList.add("hidden");
+        }, 280);
+      }
+    }
+
+    function buildOrderMessage() {
+      const entries = Object.entries(cart);
+      const totalQty = entries.reduce((sum, [, qty]) => sum + qty, 0);
+      const pricing = calculatePricing(totalQty);
+      const customerName = document.getElementById("customer-name").value.trim();
+
+      const lines = entries.map(([idStr, qty], idx) => {
+        const item = perfumes.find(p => p.id === Number(idStr));
+        const cleanTitle = item.name.replace(/\s*\((M|W|U)\)\s*$/i, "").trim();
+        return `${idx + 1}. ${cleanTitle} (10 мл) — ${qty} шт.`;
+      });
+
+      let message = `Здравствуйте, uff_parfume! Хочу оформить заказ:\n\n`;
+      if (customerName) {
+        message += `Имя: ${customerName}\n\n`;
+      }
+      message += `Выбранные ароматы:\n${lines.join("\n")}\n\n`;
+      message += `Всего флаконов: ${totalQty} шт.\n`;
+      if (pricing.setsCount > 0) {
+        message += `Акционных сетов (3 за 5 990 ₸): ${pricing.setsCount} (выгода ${formatPrice(pricing.discount)})\n`;
+      }
+      message += `Итого к оплате: ${formatPrice(pricing.total)}`;
+      return message;
+    }
+
+    function copyOrderText() {
+      if (!lastGeneratedOrderText) return;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(lastGeneratedOrderText).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = lastGeneratedOrderText;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+      }
+    }
+
+    function sendWhatsAppOrder() {
+      const entries = Object.entries(cart);
+      if (entries.length === 0) return;
+
+      lastGeneratedOrderText = buildOrderMessage();
+      copyOrderText();
+
+      const encodedText = encodeURIComponent(lastGeneratedOrderText);
+      const waUrl = `https://wa.me/${WHATSAPP_PHONE}?text=${encodedText}`;
+
+      // Показываем резервный блок со ссылкой
+      const fallbackBox = document.getElementById("wa-fallback-box");
+      const directLink = document.getElementById("wa-direct-link");
+      directLink.href = waUrl;
+      fallbackBox.classList.remove("hidden");
+
+      // Пытаемся открыть WhatsApp напрямую
+      const win = window.open(waUrl, "_blank", "noopener,noreferrer");
+      if (!win) {
+        try {
+          window.top.location.href = waUrl;
+        } catch (e) {
+          window.location.href = waUrl;
+        }
+      }
+    }
+
+    // Фильтры по категориям
+    document.querySelectorAll(".filter-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach(b => {
+          b.classList.remove("bg-[#d4af37]", "text-[#011811]", "font-semibold", "shadow-md");
+          b.classList.add("bg-white/10", "text-white", "font-medium", "border", "border-white/15");
+        });
+        btn.classList.add("bg-[#d4af37]", "text-[#011811]", "font-semibold", "shadow-md");
+        btn.classList.remove("bg-white/10", "text-white", "font-medium", "border", "border-white/15");
+
+        currentFilter = btn.dataset.filter;
+        renderCatalog();
+      });
+    });
+
+    // Поиск
+    const searchInput = document.getElementById("search-input");
+    const clearSearchBtn = document.getElementById("clear-search");
+
+    searchInput.addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      if (searchQuery.length > 0) {
+        clearSearchBtn.classList.remove("hidden");
+      } else {
+        clearSearchBtn.classList.add("hidden");
+      }
+      renderCatalog();
+    });
+
+    function clearSearch() {
+      searchQuery = "";
+      searchInput.value = "";
+      clearSearchBtn.classList.add("hidden");
+      renderCatalog();
+    }
+
+    function resetFilters() {
+      clearSearch();
+      document.querySelector('.filter-btn[data-filter="ALL"]').click();
+    }
+
+    // Инициализация
+    renderCatalog();
+    updateCartUI();
+  </script>
+</body>
+</html>
